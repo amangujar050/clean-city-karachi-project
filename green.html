@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clean City Karachi Initiative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════
+   DESIGN SYSTEM
+═══════════════════════════════════════════ */
+:root {
+  --ink:       #0f1410;
+  --ink-soft:  #2a3a2a;
+  --paper:     #f4f0e8;
+  --paper-2:   #ede8de;
+  --paper-3:   #e5dfd3;
+  --white:     #ffffff;
+  --green:     #1a5c2a;
+  --green-2:   #236b34;
+  --green-lt:  #e8f2ea;
+  --green-mid: #2d7a3d;
+  --lime:      #7ab648;
+  --amber:     #d97706;
+  --amber-lt:  #fef3c7;
+  --red:       #b91c1c;
+  --red-lt:    #fee2e2;
+  --blue:      #1d4ed8;
+  --blue-lt:   #dbeafe;
+  --shadow-sm: 0 1px 3px rgba(15,20,16,.08), 0 1px 2px rgba(15,20,16,.06);
+  --shadow-md: 0 4px 16px rgba(15,20,16,.10), 0 2px 6px rgba(15,20,16,.07);
+  --shadow-lg: 0 12px 40px rgba(15,20,16,.14), 0 4px 12px rgba(15,20,16,.08);
+  --shadow-xl: 0 24px 64px rgba(15,20,16,.18);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ── Noise texture overlay ── */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: .6;
+}
+
+/* ════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%;
+  transition: background .4s, box-shadow .4s, border .4s;
+}
+nav.scrolled {
+  background: rgba(244,240,232,.94);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-sm);
+  border-bottom: 1px solid var(--paper-3);
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; color: inherit;
+}
+.nav-logo-mark {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  box-shadow: 0 2px 8px rgba(26,92,42,.3);
+}
+.nav-logo-text {
+  display: flex; flex-direction: column; line-height: 1.1;
+}
+.nav-logo-title {
+  font-family: 'Fraunces', serif;
+  font-size: 0.9rem; font-weight: 700;
+  color: var(--ink);
+}
+.nav-logo-sub {
+  font-size: 0.65rem; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--green);
+}
+
+.nav-links {
+  display: flex; align-items: center; gap: 32px; list-style: none;
+}
+.nav-links a {
+  font-size: 0.82rem; font-weight: 500; color: var(--ink-soft);
+  text-decoration: none; letter-spacing: 0.02em;
+  transition: color .2s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+  height: 1.5px; background: var(--green);
+  transform: scaleX(0); transform-origin: left; transition: transform .3s;
+}
+.nav-links a:hover { color: var(--green); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.nav-btn {
+  background: var(--green); color: var(--white) !important;
+  padding: 9px 22px; border-radius: 30px;
+  font-weight: 600 !important; font-size: 0.8rem !important;
+  transition: background .2s, transform .15s, box-shadow .2s !important;
+  box-shadow: 0 2px 10px rgba(26,92,42,.25);
+  letter-spacing: 0 !important;
+}
+.nav-btn::after { display: none !important; }
+.nav-btn:hover { background: var(--green-2) !important; transform: translateY(-1px); box-shadow: 0 4px 18px rgba(26,92,42,.35) !important; }
+
+/* ════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+.hero {
+  position: relative;
+  height: 100vh; min-height: 680px;
+  display: flex; align-items: flex-end;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1920&q=85&fit=crop');
+  background-size: cover; background-position: center 60%;
+  transform: scale(1.04);
+  animation: heroZoom 14s ease-out forwards;
+}
+@keyframes heroZoom { to { transform: scale(1); } }
+
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(15,20,16,.18) 0%,
+    rgba(15,20,16,.22) 30%,
+    rgba(15,20,16,.72) 70%,
+    rgba(15,20,16,.90) 100%
+  );
+}
+
+/* diagonal accent stripe */
+.hero-stripe {
+  position: absolute; top: 0; right: 0;
+  width: 42%; height: 100%;
+  background: linear-gradient(135deg, transparent 0%, rgba(26,92,42,.25) 100%);
+  clip-path: polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  width: 100%; padding: 0 5% 7% ;
+  display: grid; grid-template-columns: 1fr 340px; gap: 48px; align-items: end;
+}
+
+.hero-left {}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.22);
+  backdrop-filter: blur(8px);
+  color: #fff; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 20px; margin-bottom: 20px;
+  animation: fadeUp .8s ease both;
+}
+.live-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #4ade80;
+  animation: blink 1.4s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(3.2rem, 6.5vw, 6rem);
+  font-weight: 900; line-height: 1.0; color: #fff;
+  letter-spacing: -0.02em;
+  animation: fadeUp .9s .12s ease both;
+}
+.hero h1 em {
+  font-style: italic; font-weight: 300;
+  color: #86efac;
+}
+
+.hero-desc {
+  margin-top: 18px; max-width: 520px;
+  color: rgba(255,255,255,.7); font-size: 1rem; line-height: 1.7;
+  font-weight: 300;
+  animation: fadeUp .9s .24s ease both;
+}
+
+.hero-btns {
+  display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap;
+  animation: fadeUp .9s .36s ease both;
+}
+
+.btn-hero-primary {
+  background: var(--white); color: var(--green);
+  padding: 14px 30px; border-radius: 32px; border: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem; font-weight: 700; cursor: pointer;
+  transition: all .2s;
+  box-shadow: 0 4px 20px rgba(0,0,0,.3);
+}
+.btn-hero-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,.4); }
+
+.btn-hero-ghost {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.35);
+  backdrop-filter: blur(8px);
+  color: #fff; padding: 14px 28px; border-radius: 32px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem; font-weight: 500; cursor: pointer;
+  transition: all .2s;
+}
+.btn-hero-ghost:hover { background: rgba(255,255,255,.22); transform: translateY(-2px); }
+
+/* Hero right — live stat card */
+.hero-stat-card {
+  background: rgba(244,240,232,.94);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: var(--radius-xl); padding: 28px;
+  box-shadow: var(--shadow-xl);
+  animation: fadeLeft .9s .5s ease both;
+}
+
+@keyframes fadeLeft { from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:none} }
+@keyframes fadeUp   { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:none} }
+@keyframes scaleIn  { from{opacity:0;transform:scale(.94)} to{opacity:1;transform:scale(1)} }
+
+.hsc-title {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--green); margin-bottom: 18px;
+}
+.hsc-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;
+}
+.hsc-item {
+  background: var(--white); border-radius: var(--radius-md);
+  padding: 14px; box-shadow: var(--shadow-sm);
+}
+.hsc-num {
+  font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 900;
+  color: var(--green); line-height: 1;
+}
+.hsc-lbl { font-size: 0.72rem; color: #6b7280; margin-top: 3px; }
+
+.hsc-divider { height: 1px; background: var(--paper-3); margin: 4px 0 16px; }
+
+.hsc-area-label { font-size: 0.72rem; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.hsc-area-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.hsc-area-name { font-size: 0.78rem; color: #4b5563; }
+.hsc-area-bar-wrap { flex: 1; height: 5px; background: var(--paper-3); border-radius: 3px; margin: 0 10px; }
+.hsc-area-bar { height: 100%; border-radius: 3px; transition: width 1.5s ease; }
+.hsc-area-score { font-size: 0.72rem; font-weight: 700; }
+
+/* ════════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════ */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: .1s; }
+.reveal-d2 { transition-delay: .2s; }
+.reveal-d3 { transition-delay: .3s; }
+.reveal-d4 { transition-delay: .4s; }
+
+/* ════════════════════════════════════════════
+   SECTION SCAFFOLD
+═══════════════════════════════════════════ */
+section { padding: 90px 5%; }
+
+.s-eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--green);
+  background: var(--green-lt); padding: 4px 12px; border-radius: 20px;
+  margin-bottom: 14px;
+}
+.s-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900;
+  line-height: 1.1; letter-spacing: -0.02em; color: var(--ink);
+}
+.s-title em { font-style: italic; font-weight: 300; color: var(--green); }
+.s-sub {
+  color: #6b7280; font-size: 0.95rem; max-width: 480px;
+  line-height: 1.7; margin-top: 10px;
+}
+.s-header { margin-bottom: 52px; }
+.s-header-center { text-align: center; }
+.s-header-center .s-sub { margin: 10px auto 0; }
+
+/* ════════════════════════════════════════════
+   ABOUT STRIP
+═══════════════════════════════════════════ */
+.about-strip {
+  background: var(--green);
+  padding: 40px 5%;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px;
+}
+.about-strip-text {
+  font-family: 'Fraunces', serif; font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-weight: 700; color: #fff; max-width: 600px; line-height: 1.3;
+}
+.about-strip-text em { font-style: italic; font-weight: 300; color: #86efac; }
+.about-strip-stat { text-align: right; }
+.about-strip-num {
+  font-family: 'Fraunces', serif; font-size: 3rem; font-weight: 900;
+  color: #fff; line-height: 1;
+}
+.about-strip-num-lbl { font-size: 0.78rem; color: rgba(255,255,255,.65); }
+
+/* ════════════════════════════════════════════
+   REPORT SECTION
+═══════════════════════════════════════════ */
+#report { background: var(--white); }
+
+.report-layout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
+}
+
+/* Form styling */
+.form-block { }
+.form-block-title {
+  font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 700;
+  color: var(--ink); margin-bottom: 22px;
+  display: flex; align-items: center; gap: 8px;
+}
+.form-block-title span { color: var(--green); }
+
+.field { margin-bottom: 18px; }
+.field label {
+  display: block; font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.07em; text-transform: uppercase;
+  color: #374151; margin-bottom: 7px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 1.5px solid #d1d5db;
+  background: var(--white); color: var(--ink);
+  padding: 11px 14px; border-radius: var(--radius-sm);
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem;
+  transition: border .2s, box-shadow .2s; outline: none;
+  -webkit-appearance: none;
+}
+.field input::placeholder, .field textarea::placeholder { color: #9ca3af; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(26,92,42,.1);
+}
+.field textarea { resize: vertical; min-height: 88px; line-height: 1.6; }
+.field select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%236b7280'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 16px; padding-right: 36px; }
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.upload-zone {
+  border: 2px dashed #d1d5db; border-radius: var(--radius-md);
+  padding: 36px 24px; text-align: center; cursor: pointer;
+  transition: border .2s, background .2s;
+  position: relative; background: #fafaf9;
+}
+.upload-zone:hover { border-color: var(--green); background: var(--green-lt); }
+.upload-zone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.upload-icon-wrap { width: 48px; height: 48px; border-radius: 12px; background: var(--paper-2); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 1.4rem; }
+.upload-zone h4 { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
+.upload-zone p { font-size: 0.78rem; color: #9ca3af; margin-top: 4px; }
+.img-preview { max-width: 100%; max-height: 200px; border-radius: var(--radius-md); margin-top: 14px; display: none; object-fit: cover; box-shadow: var(--shadow-md); }
+
+.loc-btn {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; background: var(--blue-lt); border: 1.5px solid #bfdbfe;
+  color: var(--blue); padding: 10px 14px; border-radius: var(--radius-sm);
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; font-weight: 600;
+  cursor: pointer; transition: all .2s; margin-top: 6px;
+}
+.loc-btn:hover { background: #dbeafe; border-color: var(--blue); }
+
+.submit-btn-full {
+  width: 100%; background: var(--green); color: #fff;
+  border: none; padding: 15px; border-radius: var(--radius-md);
+  font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 700;
+  cursor: pointer; transition: all .2s; margin-top: 4px;
+  box-shadow: 0 4px 16px rgba(26,92,42,.25);
+  letter-spacing: -0.01em;
+}
+.submit-btn-full:hover { background: var(--green-2); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(26,92,42,.35); }
+
+/* Right side — preview panel */
+.report-preview-panel {
+  position: sticky; top: 90px;
+}
+.rpp-card {
+  background: var(--paper); border: 1px solid var(--paper-3);
+  border-radius: var(--radius-xl); overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.rpp-img {
+  height: 240px; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #1a5c2a 0%, #2d7a3d 50%, #7ab648 100%);
+}
+.rpp-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .4s;
+}
+.rpp-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(15,20,16,.7) 100%);
+}
+.rpp-badge-wrap {
+  position: absolute; bottom: 14px; left: 14px; right: 14px;
+  display: flex; justify-content: space-between; align-items: flex-end;
+}
+.rpp-cat-badge {
+  font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; padding: 4px 10px; border-radius: 20px;
+  background: rgba(255,255,255,.92); color: var(--ink);
+}
+.rpp-sev-dot {
+  width: 10px; height: 10px; border-radius: 50%; border: 2px solid #fff;
+}
+.rpp-body { padding: 24px; }
+.rpp-title {
+  font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 800;
+  color: var(--ink); margin-bottom: 8px; min-height: 1.5em;
+}
+.rpp-loc { font-size: 0.8rem; color: #6b7280; display: flex; align-items: center; gap: 5px; }
+.rpp-desc { font-size: 0.83rem; color: #4b5563; margin-top: 10px; line-height: 1.6; min-height: 3em; }
+.rpp-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 24px; border-top: 1px solid var(--paper-3);
+  background: var(--white);
+}
+.rpp-footer-note { font-size: 0.72rem; color: #9ca3af; }
+.rpp-vote { display: flex; align-items: center; gap: 5px; font-size: 0.78rem; font-weight: 600; color: var(--green); }
+
+/* ════════════════════════════════════════════
+   ISSUES FEED
+═══════════════════════════════════════════ */
+#issues { background: var(--paper-2); }
+
+.filters-bar {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 36px;
+}
+.filter-chip {
+  background: var(--white); border: 1.5px solid var(--paper-3);
+  color: #6b7280; padding: 7px 18px; border-radius: 24px;
+  font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  transition: all .2s; font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.filter-chip.active, .filter-chip:hover {
+  background: var(--green); border-color: var(--green); color: #fff;
+  box-shadow: 0 2px 10px rgba(26,92,42,.25);
+}
+
+.issues-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 22px;
+}
+
+/* Featured large card */
+.issue-card {
+  background: var(--white); border: 1px solid var(--paper-3);
+  border-radius: var(--radius-xl); overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease;
+  box-shadow: var(--shadow-sm);
+}
+.issue-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+
+.issue-thumb {
+  position: relative; height: 200px; overflow: hidden;
+}
+.issue-thumb img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .5s ease;
+}
+.issue-card:hover .issue-thumb img { transform: scale(1.05); }
+
+.issue-thumb-placeholder {
+  width: 100%; height: 200px;
+  background: linear-gradient(135deg, var(--paper-2) 0%, var(--paper-3) 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem;
+}
+
+.issue-thumb-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(15,20,16,.6) 100%);
+}
+.issue-thumb-badges {
+  position: absolute; top: 12px; left: 12px; right: 12px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+.cat-badge {
+  font-size: 0.66rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; padding: 4px 10px; border-radius: 20px;
+}
+.cat-garbage { background: #fef3c7; color: #92400e; }
+.cat-drainage { background: #dbeafe; color: #1e40af; }
+.cat-road    { background: #fee2e2; color: #991b1b; }
+.cat-other   { background: var(--green-lt); color: var(--green); }
+
+.sev-badge {
+  font-size: 0.65rem; font-weight: 700; padding: 3px 9px;
+  border-radius: 20px; backdrop-filter: blur(6px);
+}
+.sev-high   { background: rgba(185,28,28,.85); color: #fff; }
+.sev-medium { background: rgba(217,119,6,.85); color: #fff; }
+.sev-low    { background: rgba(26,92,42,.85); color: #fff; }
+
+.issue-body { padding: 20px; }
+.issue-status {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.06em; margin-bottom: 9px;
+}
+.status-open   { color: var(--amber); }
+.status-resolved { color: var(--green); }
+
+.issue-title {
+  font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 800;
+  color: var(--ink); line-height: 1.3; margin-bottom: 6px;
+}
+.issue-loc { font-size: 0.78rem; color: #9ca3af; display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
+.issue-desc { font-size: 0.82rem; color: #6b7280; line-height: 1.6; }
+
+.issue-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 16px; padding-top: 16px;
+  border-top: 1px solid var(--paper-2);
+}
+.upvote-btn {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--green-lt); border: 1.5px solid rgba(26,92,42,.2);
+  color: var(--green); padding: 8px 16px; border-radius: 24px;
+  font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  transition: all .2s; font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.upvote-btn:hover { background: var(--green); color: #fff; transform: scale(1.04); }
+.upvote-btn.voted { background: var(--green); color: #fff; }
+
+.issue-meta { font-size: 0.72rem; color: #9ca3af; text-align: right; line-height: 1.5; }
+
+.empty-state {
+  grid-column: 1/-1; text-align: center; padding: 70px 20px;
+}
+.empty-icon { font-size: 3.5rem; margin-bottom: 14px; }
+.empty-state h3 { font-family: 'Fraunces', serif; font-size: 1.3rem; margin-bottom: 6px; }
+.empty-state p { font-size: 0.88rem; color: #9ca3af; }
+
+/* ════════════════════════════════════════════
+   SCORES
+═══════════════════════════════════════════ */
+#scores {
+  background: var(--ink);
+  color: var(--paper);
+  position: relative; overflow: hidden;
+}
+#scores::before {
+  content: '';
+  position: absolute; top: -100px; right: -100px;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(26,92,42,.5) 0%, transparent 70%);
+  pointer-events: none;
+}
+#scores .s-title { color: var(--paper); }
+#scores .s-sub { color: rgba(244,240,232,.55); }
+#scores .s-eyebrow { background: rgba(74,222,128,.12); color: #86efac; }
+
+.scores-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px; margin-bottom: 60px;
+}
+
+.score-card {
+  background: rgba(244,240,232,.06);
+  border: 1px solid rgba(244,240,232,.1);
+  border-radius: var(--radius-lg); padding: 22px;
+  transition: background .25s, transform .25s;
+}
+.score-card:hover { background: rgba(244,240,232,.1); transform: translateY(-3px); }
+
+.score-area-name {
+  font-family: 'Fraunces', serif; font-size: 0.95rem; font-weight: 700;
+  color: var(--paper); margin-bottom: 16px;
+}
+.score-bar-track {
+  height: 6px; background: rgba(255,255,255,.1); border-radius: 3px;
+  overflow: hidden; margin-bottom: 12px;
+}
+.score-bar-fill {
+  height: 100%; border-radius: 3px; width: 0;
+  transition: width 1.6s cubic-bezier(.4,0,.2,1) .3s;
+}
+.score-bottom { display: flex; align-items: center; justify-content: space-between; }
+.score-num {
+  font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 900; line-height: 1;
+}
+.score-grade { font-size: 0.72rem; font-weight: 600; }
+
+/* Leaderboard */
+.lb-section { max-width: 680px; }
+.lb-title {
+  font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 800;
+  color: var(--paper); margin-bottom: 20px;
+}
+.lb-row {
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px 18px; border-radius: var(--radius-md);
+  background: rgba(244,240,232,.05); border: 1px solid rgba(244,240,232,.08);
+  margin-bottom: 10px; transition: background .2s;
+}
+.lb-row:hover { background: rgba(244,240,232,.1); }
+.lb-rank {
+  font-family: 'Fraunces', serif; font-size: 0.85rem; font-weight: 900;
+  color: rgba(244,240,232,.4); min-width: 28px;
+}
+.lb-medal { font-size: 1.3rem; }
+.lb-name { flex: 1; font-size: 0.88rem; font-weight: 600; color: var(--paper); }
+.lb-count { font-size: 0.78rem; color: #86efac; font-weight: 600; }
+
+/* ════════════════════════════════════════════
+   VOLUNTEER
+═══════════════════════════════════════════ */
+#volunteer {
+  background: var(--white);
+  position: relative; overflow: hidden;
+}
+#volunteer::after {
+  content: '';
+  position: absolute; right: 0; top: 0; bottom: 0;
+  width: 42%;
+  background-image: url('https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=900&q=80&fit=crop');
+  background-size: cover; background-position: center;
+  opacity: .14;
+  pointer-events: none;
+}
+
+.vol-layout {
+  display: grid; grid-template-columns: 1fr 420px; gap: 60px; align-items: start;
+  position: relative; z-index: 1;
+}
+
+.vol-left .s-title { max-width: 440px; }
+.vol-body { color: #6b7280; font-size: 0.92rem; line-height: 1.75; margin-top: 16px; max-width: 460px; }
+
+.vol-perks { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
+.perk {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 16px 18px; border-radius: var(--radius-md);
+  background: var(--paper); border: 1px solid var(--paper-3);
+  transition: border .2s, box-shadow .2s;
+}
+.perk:hover { border-color: rgba(26,92,42,.2); box-shadow: var(--shadow-sm); }
+.perk-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--green-lt); display: flex; align-items: center;
+  justify-content: center; font-size: 1rem; flex-shrink: 0;
+}
+.perk-text h4 { font-size: 0.88rem; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.perk-text p { font-size: 0.78rem; color: #9ca3af; line-height: 1.5; }
+
+.vol-form-card {
+  background: var(--paper); border: 1px solid var(--paper-3);
+  border-radius: var(--radius-xl); padding: 36px;
+  box-shadow: var(--shadow-lg);
+}
+.vol-form-title {
+  font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 800;
+  color: var(--green); margin-bottom: 24px;
+}
+
+/* ════════════════════════════════════════════
+   PHOTO STRIP (between sections)
+═══════════════════════════════════════════ */
+.photo-strip {
+  display: grid; grid-template-columns: 2fr 1fr 1fr; height: 320px; overflow: hidden;
+}
+.photo-strip-item { position: relative; overflow: hidden; }
+.photo-strip-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .6s ease;
+}
+.photo-strip-item:hover img { transform: scale(1.07); }
+.photo-strip-item .ps-label {
+  position: absolute; bottom: 14px; left: 14px;
+  background: rgba(15,20,16,.7); backdrop-filter: blur(6px);
+  color: #fff; font-size: 0.72rem; font-weight: 600;
+  padding: 4px 10px; border-radius: 20px;
+}
+
+/* ════════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════ */
+.toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9998;
+  background: var(--ink); color: var(--paper);
+  padding: 14px 20px 14px 16px; border-radius: var(--radius-md);
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: var(--shadow-xl); min-width: 240px; max-width: 320px;
+  transform: translateY(90px) scale(.96); opacity: 0;
+  transition: all .4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.toast.show { transform: translateY(0) scale(1); opacity: 1; }
+.toast-icon-wrap {
+  width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.1); font-size: 0.9rem;
+}
+.toast-content { flex: 1; }
+.toast-msg { font-size: 0.83rem; font-weight: 600; }
+.toast-sub { font-size: 0.73rem; color: rgba(244,240,232,.55); margin-top: 1px; }
+
+/* ════════════════════════════════════════════
+   MODAL
+═══════════════════════════════════════════ */
+.overlay {
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(15,20,16,.7); backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  opacity: 0; pointer-events: none; transition: opacity .35s;
+}
+.overlay.open { opacity: 1; pointer-events: all; }
+
+.modal-box {
+  background: var(--white); border-radius: var(--radius-xl);
+  padding: 48px; max-width: 460px; width: 100%;
+  box-shadow: var(--shadow-xl); text-align: center;
+  transform: scale(.9); transition: transform .4s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative;
+}
+.overlay.open .modal-box { transform: scale(1); }
+.modal-close-btn {
+  position: absolute; top: 16px; right: 16px;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--paper-2); border: 1px solid var(--paper-3);
+  color: #9ca3af; font-size: 0.85rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .2s;
+}
+.modal-close-btn:hover { background: #fee2e2; color: var(--red); border-color: #fca5a5; }
+.modal-emoji { font-size: 3.5rem; margin-bottom: 16px; }
+.modal-title { font-family: 'Fraunces', serif; font-size: 1.7rem; font-weight: 900; color: var(--ink); margin-bottom: 10px; }
+.modal-body { font-size: 0.9rem; color: #6b7280; line-height: 1.7; margin-bottom: 28px; }
+.modal-btn {
+  background: var(--green); color: #fff; border: none;
+  padding: 13px 36px; border-radius: var(--radius-md);
+  font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 700;
+  cursor: pointer; transition: all .2s;
+  box-shadow: 0 4px 16px rgba(26,92,42,.25);
+}
+.modal-btn:hover { background: var(--green-2); transform: translateY(-1px); }
+
+/* ════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer {
+  background: var(--ink); color: var(--paper);
+  padding: 64px 5% 36px;
+}
+
+.footer-grid {
+  display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 48px;
+  padding-bottom: 48px; border-bottom: 1px solid rgba(244,240,232,.1);
+}
+
+.footer-brand-logo {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+}
+.footer-logo-mark {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--green); display: flex; align-items: center; justify-content: center; font-size: 1rem;
+}
+.footer-logo-title {
+  font-family: 'Fraunces', serif; font-size: 0.95rem; font-weight: 700; color: var(--paper);
+}
+.footer-logo-sub { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(244,240,232,.4); }
+
+.footer-brand p { font-size: 0.84rem; color: rgba(244,240,232,.45); line-height: 1.7; max-width: 260px; }
+
+.footer-col-title {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: rgba(244,240,232,.4); margin-bottom: 16px;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul a {
+  font-size: 0.84rem; color: rgba(244,240,232,.6);
+  text-decoration: none; transition: color .2s;
+}
+.footer-col ul a:hover { color: #86efac; }
+
+.footer-bottom {
+  padding-top: 28px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+  font-size: 0.78rem; color: rgba(244,240,232,.35);
+}
+.footer-credits { display: flex; gap: 24px; flex-wrap: wrap; }
+.footer-credits span { color: rgba(244,240,232,.6); }
+.footer-credits .name { color: #86efac; font-weight: 600; }
+
+/* ════════════════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: var(--paper-3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+/* ════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .hero-content { grid-template-columns: 1fr; }
+  .hero-stat-card { display: none; }
+  .report-layout, .vol-layout { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .photo-strip { grid-template-columns: 1fr; height: auto; }
+  .photo-strip-item { height: 220px; }
+  .photo-strip-item:nth-child(2), .photo-strip-item:nth-child(3) { display: none; }
+}
+@media (max-width: 640px) {
+  nav .nav-links { display: none; }
+  section { padding: 60px 5%; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav id="mainNav">
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-mark">🌿</div>
+    <div class="nav-logo-text">
+      <div class="nav-logo-title">Clean City Karachi</div>
+      <div class="nav-logo-sub">Civic Initiative</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#report">Report</a></li>
+    <li><a href="#issues">Live Issues</a></li>
+    <li><a href="#scores">Scores</a></li>
+    <li><a href="#volunteer">Volunteer</a></li>
+    <li><a href="#volunteer" class="nav-btn">Join Us</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-stripe"></div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="live-dot"></div>
+        Live Platform — Karachi, Pakistan
+      </div>
+      <h1>Every Street<br>Deserves to be<br><em>Clean.</em></h1>
+      <p class="hero-desc">
+        A citizen-led movement to report, upvote, and resolve garbage, drainage,
+        and civic issues across Karachi — one report at a time.
+      </p>
+      <div class="hero-btns">
+        <button class="btn-hero-primary" onclick="scrollTo('#report')">📸 Report an Issue</button>
+        <button class="btn-hero-ghost" onclick="scrollTo('#issues')">🗺 View Live Reports</button>
+      </div>
+    </div>
+
+    <!-- Live stat card -->
+    <div class="hero-stat-card">
+      <div class="hsc-title">📊 Live City Stats</div>
+      <div class="hsc-row">
+        <div class="hsc-item">
+          <div class="hsc-num" id="h-reports">0</div>
+          <div class="hsc-lbl">Reports Filed</div>
+        </div>
+        <div class="hsc-item">
+          <div class="hsc-num" id="h-votes">0</div>
+          <div class="hsc-lbl">Upvotes Cast</div>
+        </div>
+      </div>
+      <div class="hsc-row">
+        <div class="hsc-item">
+          <div class="hsc-num" id="h-vols">0</div>
+          <div class="hsc-lbl">Volunteers</div>
+        </div>
+        <div class="hsc-item">
+          <div class="hsc-num" id="h-resolved">0</div>
+          <div class="hsc-lbl">Resolved</div>
+        </div>
+      </div>
+      <div class="hsc-divider"></div>
+      <div class="hsc-area-label">Top Areas by Cleanliness</div>
+      <div id="hsc-areas"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ ABOUT STRIP ═══════════ -->
+<div class="about-strip">
+  <div class="about-strip-text">
+    Karachi generates over <em>9,000 tonnes</em> of waste daily.<br>
+    Together, we can make every neighbourhood count.
+  </div>
+  <div style="display:flex;gap:40px">
+    <div class="about-strip-stat">
+      <div class="about-strip-num" id="as-reports">0</div>
+      <div class="about-strip-num-lbl">Issues Reported</div>
+    </div>
+    <div class="about-strip-stat">
+      <div class="about-strip-num" id="as-vols">0</div>
+      <div class="about-strip-num-lbl">Active Volunteers</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PHOTO STRIP ═══════════ -->
+<div class="photo-strip">
+  <div class="photo-strip-item">
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=85&fit=crop" alt="Waste issue">
+    <span class="ps-label">Waste Management</span>
+  </div>
+  <div class="photo-strip-item">
+    <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=700&q=85&fit=crop" alt="Clean up">
+    <span class="ps-label">Cleanup Drives</span>
+  </div>
+  <div class="photo-strip-item">
+    <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=700&q=85&fit=crop" alt="Community">
+    <span class="ps-label">Community Action</span>
+  </div>
+</div>
+
+<!-- ═══════════ REPORT ═══════════ -->
+<section id="report">
+  <div class="s-header reveal">
+    <div class="s-eyebrow">📍 Submit a Report</div>
+    <h2 class="s-title">Spotted an Issue?<br><em>Document It.</em></h2>
+    <p class="s-sub">Upload a photo, pin your exact location, and push it to our community feed instantly.</p>
+  </div>
+
+  <div class="report-layout">
+    <!-- Form -->
+    <div>
+      <div style="background:var(--white);border:1px solid var(--paper-3);border-radius:var(--radius-xl);padding:36px;box-shadow:var(--shadow-md)" class="reveal reveal-d1">
+        <div class="form-block-title"><span>📋</span> Issue Details</div>
+
+        <div class="field">
+          <label>Issue Title *</label>
+          <input type="text" id="r-title" placeholder="e.g. Overflowing garbage bins at main chowk">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Category *</label>
+            <select id="r-category" onchange="updatePreview()">
+              <option value="">Select…</option>
+              <option value="garbage">🗑️ Garbage / Waste</option>
+              <option value="drainage">💧 Drainage / Sewage</option>
+              <option value="road">🛣️ Road Damage</option>
+              <option value="other">⚠️ Other Issue</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Severity *</label>
+            <select id="r-severity" onchange="updatePreview()">
+              <option value="low">🟢 Low</option>
+              <option value="medium" selected>🟡 Medium</option>
+              <option value="high">🔴 High / Urgent</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Area / Location Name *</label>
+          <input type="text" id="r-area" placeholder="e.g. Saddar, Karachi" oninput="updatePreview()">
+        </div>
+        <div class="field">
+          <label>GPS Coordinates</label>
+          <input type="text" id="r-coords" placeholder="Auto-detect or type manually" readonly>
+          <button class="loc-btn" onclick="getLocation()">
+            <span>📍</span> Detect My Location
+          </button>
+        </div>
+        <div class="field">
+          <label>Description</label>
+          <textarea id="r-desc" placeholder="Describe the issue — how long has it been there? What impact is it having?" oninput="updatePreview()"></textarea>
+        </div>
+        <div class="field">
+          <label>Your Name (optional)</label>
+          <input type="text" id="r-name" placeholder="Leave blank to report as Anonymous" oninput="updatePreview()">
+        </div>
+      </div>
+
+      <div style="background:var(--white);border:1px solid var(--paper-3);border-radius:var(--radius-xl);padding:36px;box-shadow:var(--shadow-md);margin-top:20px" class="reveal reveal-d2">
+        <div class="form-block-title"><span>📸</span> Photo Evidence</div>
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="r-img" accept="image/*" onchange="previewImg(this)">
+          <div class="upload-icon-wrap">📷</div>
+          <h4>Upload Photo</h4>
+          <p>Drag & drop or click to browse · JPG, PNG, WEBP</p>
+          <img class="img-preview" id="imgPreview" alt="Preview">
+        </div>
+        <button class="submit-btn-full" onclick="submitReport()">
+          🚀 Submit Report to Feed
+        </button>
+        <p style="text-align:center;font-size:0.75rem;color:#9ca3af;margin-top:10px">
+          Visible publicly · Linked to area cleanliness score
+        </p>
+      </div>
+    </div>
+
+    <!-- Preview Panel -->
+    <div class="report-preview-panel reveal reveal-d3">
+      <p style="font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--green);margin-bottom:12px">Live Preview</p>
+      <div class="rpp-card">
+        <div class="rpp-img">
+          <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800&q=80&fit=crop" id="rppImg" alt="Preview">
+          <div class="rpp-img-overlay"></div>
+          <div class="rpp-badge-wrap">
+            <span class="rpp-cat-badge" id="rppCat">Category</span>
+            <span class="rpp-sev-dot" id="rppSevDot" style="background:#d97706"></span>
+          </div>
+        </div>
+        <div class="rpp-body">
+          <div class="rpp-title" id="rppTitle">Your issue title will appear here…</div>
+          <div class="rpp-loc">📍 <span id="rppLoc">Area, Karachi</span></div>
+          <div class="rpp-desc" id="rppDesc">Description of the issue will be shown here for the community to read and upvote.</div>
+        </div>
+        <div class="rpp-footer">
+          <div class="rpp-footer-note">by <span id="rppReporter">Anonymous</span> · just now</div>
+          <div class="rpp-vote">⬆️ 0 upvotes</div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;background:var(--green-lt);border:1px solid rgba(26,92,42,.15);border-radius:var(--radius-md);padding:18px">
+        <h4 style="font-size:0.82rem;font-weight:700;color:var(--green);margin-bottom:8px">💡 Tips for a great report</h4>
+        <ul style="font-size:0.78rem;color:#4b5563;line-height:1.9;padding-left:16px">
+          <li>Clear, close-up photo of the issue</li>
+          <li>Exact area name helps authorities locate it</li>
+          <li>Use GPS for pinpoint accuracy</li>
+          <li>High severity reports get priority attention</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ISSUES FEED ═══════════ -->
+<section id="issues">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:36px">
+    <div class="reveal">
+      <div class="s-eyebrow">🔴 Live Feed</div>
+      <h2 class="s-title" style="font-size:clamp(1.8rem,3.5vw,2.6rem)">Community<br><em>Reports</em></h2>
+    </div>
+    <div class="filters-bar reveal reveal-d2">
+      <button class="filter-chip active" onclick="filterReports('all',this)">All</button>
+      <button class="filter-chip" onclick="filterReports('garbage',this)">🗑️ Garbage</button>
+      <button class="filter-chip" onclick="filterReports('drainage',this)">💧 Drainage</button>
+      <button class="filter-chip" onclick="filterReports('road',this)">🛣️ Road</button>
+      <button class="filter-chip" onclick="filterReports('other',this)">⚠️ Other</button>
+    </div>
+  </div>
+  <div class="issues-grid" id="issuesGrid"></div>
+</section>
+
+<!-- ═══════════ SCORES ═══════════ -->
+<section id="scores">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;flex-wrap:wrap">
+    <div>
+      <div class="s-header reveal">
+        <div class="s-eyebrow">📊 Cleanliness Index</div>
+        <h2 class="s-title">Area Scores</h2>
+        <p class="s-sub" style="color:rgba(244,240,232,.5)">
+          Scores update in real time based on open issues, reports, and community upvotes.
+        </p>
+      </div>
+      <div class="scores-grid reveal reveal-d1" id="scoresGrid"></div>
+    </div>
+    <div>
+      <div class="lb-section reveal reveal-d2">
+        <div class="lb-title">🏆 Top Reporters</div>
+        <div id="leaderboard"></div>
+      </div>
+
+      <div style="margin-top:40px;background:rgba(244,240,232,.05);border:1px solid rgba(244,240,232,.1);border-radius:var(--radius-xl);padding:28px" class="reveal reveal-d3">
+        <h3 style="font-family:'Fraunces',serif;font-size:1rem;font-weight:800;color:var(--paper);margin-bottom:8px">How Scores Work</h3>
+        <p style="font-size:0.82rem;color:rgba(244,240,232,.45);line-height:1.7">Each area starts with a baseline score. Open issues reduce it by severity (High −5, Medium −3, Low −1). Resolved issues add +3. Community upvotes increase visibility and speed up resolution.</p>
+        <div style="display:flex;gap:16px;margin-top:16px;flex-wrap:wrap">
+          <span style="font-size:0.72rem;font-weight:600;color:#4ade80">🟢 70–100 Good</span>
+          <span style="font-size:0.72rem;font-weight:600;color:#fbbf24">🟡 40–69 Fair</span>
+          <span style="font-size:0.72rem;font-weight:600;color:#f87171">🔴 0–39 Poor</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ VOLUNTEER ═══════════ -->
+<section id="volunteer">
+  <div class="vol-layout">
+    <div class="vol-left">
+      <div class="s-eyebrow reveal">🤝 Join the Movement</div>
+      <h2 class="s-title reveal reveal-d1">Be the Reason<br>Your City<br><em>Gets Cleaner.</em></h2>
+      <p class="vol-body reveal reveal-d2">
+        Clean City Karachi volunteers organise cleanup drives, document issues,
+        and work directly with local municipal bodies. Every action — small or large — matters.
+      </p>
+      <div class="vol-perks">
+        <div class="perk reveal reveal-d2">
+          <div class="perk-icon">🏅</div>
+          <div class="perk-text">
+            <h4>Volunteer Certificate</h4>
+            <p>Receive a verified certificate of civic service from Clean City Karachi Initiative</p>
+          </div>
+        </div>
+        <div class="perk reveal reveal-d3">
+          <div class="perk-icon">📍</div>
+          <div class="perk-text">
+            <h4>Local Cleanup Drives</h4>
+            <p>Get notified of drives in your neighbourhood and join on your schedule</p>
+          </div>
+        </div>
+        <div class="perk reveal reveal-d4">
+          <div class="perk-icon">📢</div>
+          <div class="perk-text">
+            <h4>Direct Civic Access</h4>
+            <p>Volunteer reports are flagged to KMC and local authority dashboards</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vol-form-card reveal reveal-d2">
+      <div class="vol-form-title">🌱 Volunteer Signup</div>
+      <div class="field">
+        <label>Full Name *</label>
+        <input type="text" id="v-name" placeholder="Your full name">
+      </div>
+      <div class="field">
+        <label>WhatsApp Number *</label>
+        <input type="tel" id="v-phone" placeholder="+92 3xx xxxxxxx">
+      </div>
+      <div class="field">
+        <label>Area / Neighbourhood *</label>
+        <input type="text" id="v-area" placeholder="e.g. Lyari, Karachi">
+      </div>
+      <div class="field">
+        <label>Availability</label>
+        <select id="v-avail">
+          <option>Weekends only</option>
+          <option>Weekdays only</option>
+          <option>Weekdays & weekends</option>
+          <option>Anytime I'm needed</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Skills (optional)</label>
+        <textarea id="v-skills" placeholder="Photography, social media, driving, event management…" style="min-height:72px"></textarea>
+      </div>
+      <button class="submit-btn-full" onclick="submitVolunteer()">
+        🤝 Join as Volunteer
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-brand-logo">
+        <div class="footer-logo-mark">🌿</div>
+        <div>
+          <div class="footer-logo-title">Clean City Karachi Initiative</div>
+          <div class="footer-logo-sub">Civic Platform</div>
+        </div>
+      </div>
+      <p>A citizen-led civic-tech platform empowering Karachi residents to report, upvote, and resolve urban issues — building a cleaner, healthier city together.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Platform</div>
+      <ul>
+        <li><a href="#report">Report Issue</a></li>
+        <li><a href="#issues">Live Feed</a></li>
+        <li><a href="#scores">Area Scores</a></li>
+        <li><a href="#volunteer">Volunteer</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Initiative</div>
+      <ul>
+        <li><a href="#">Our Mission</a></li>
+        <li><a href="#">Past Drives</a></li>
+        <li><a href="#">Impact Report</a></li>
+        <li><a href="#">Media Kit</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Connect</div>
+      <ul>
+        <li><a href="#">WhatsApp Group</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 Clean City Karachi Initiative. All rights reserved.</div>
+    <div class="footer-credits">
+      <span>Founder: <span class="name">Aman Gujar</span></span>
+      <span>Developed by: <span class="name">Duroop Rathi</span></span>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="volModal">
+  <div class="modal-box">
+    <button class="modal-close-btn" onclick="closeOverlay('volModal')">✕</button>
+    <div class="modal-emoji">🎉</div>
+    <div class="modal-title">You're In!</div>
+    <div class="modal-body">
+      Welcome to the Clean City Karachi volunteer network. You'll receive a WhatsApp message with your next steps. Thank you for making Karachi better.
+    </div>
+    <button class="modal-btn" onclick="closeOverlay('volModal')">Let's Go 🌿</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-icon-wrap" id="toastIcon">✅</div>
+  <div class="toast-content">
+    <div class="toast-msg" id="toastMsg">Done!</div>
+    <div class="toast-sub" id="toastSub"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     JAVASCRIPT — Full Backend
+═══════════════════════════════════════════ -->
+<script>
+/* ── Storage ── */
+const DB = {
+  get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set: (k, v) => localStorage.setItem(k, JSON.stringify(v))
+};
+const getReports   = () => DB.get('cck_reports') || [];
+const setReports   = v  => DB.set('cck_reports', v);
+const getVols      = () => DB.get('cck_vols') || [];
+const setVols      = v  => DB.set('cck_vols', v);
+const getVoted     = () => DB.get('cck_voted') || [];
+const setVoted     = v  => DB.set('cck_voted', v);
+
+/* ── Seed data ── */
+const SEED_REPORTS = [
+  { id:1, title:'Garbage overflow near Empress Market', category:'garbage', area:'Saddar, Karachi', coords:'24.8579,67.0099', desc:'Large uncollected pile blocking the sidewalk for 4+ days, attracting stray animals.', severity:'high', reporter:'Usman Raza', votes:74, img:'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=800&q=80&fit=crop', time:Date.now()-86400000*3, status:'open' },
+  { id:2, title:'Broken sewage main flooding street', category:'drainage', area:'Lyari, Karachi', coords:'24.8607,67.0011', desc:'Sewage water flowing onto residential road. Health hazard for children.', severity:'high', reporter:'Fatima Khan', votes:58, img:'https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=800&q=80&fit=crop', time:Date.now()-86400000*2, status:'open' },
+  { id:3, title:'Deep potholes along University Road', category:'road', area:'University Road, Karachi', coords:'24.9234,67.0728', desc:'Several vehicle-damaging potholes near main university entrance.', severity:'medium', reporter:'Madan Lal', votes:42, img:'https://images.unsplash.com/photo-1509383994651-7c073b7ab124?w=800&q=80&fit=crop', time:Date.now()-86400000, status:'resolved' },
+  { id:4, title:'Illegal dumping site near school', category:'garbage', area:'Orangi Town, Karachi', coords:'24.9601,67.0100', desc:'Open dump right next to a primary school. Smoke from burning waste visible.', severity:'high', reporter:'Aman Gujar', votes:91, img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80&fit=crop', time:Date.now()-43200000, status:'open' },
+  { id:5, title:'Street lights out for 3 weeks', category:'other', area:'Gulshan-e-Iqbal, Karachi', coords:'24.9239,67.1099', desc:'Entire block dark at night, creating security concerns for residents.', severity:'medium', reporter:'Sara Abbasi', votes:29, img:null, time:Date.now()-7200000, status:'open' },
+  { id:6, title:'Overflowing drain blocking road', category:'drainage', area:'SITE Area, Karachi', coords:'24.9101,67.0222', desc:'Industrial drain overflow mixing with rainwater, road completely flooded.', severity:'high', reporter:'Ahmed Baloch', votes:37, img:null, time:Date.now()-3600000, status:'open' },
+];
+
+const AREAS = [
+  { name:'Saddar',          base:58 },
+  { name:'Lyari',           base:36 },
+  { name:'Gulshan-e-Iqbal', base:72 },
+  { name:'Orangi Town',     base:41 },
+  { name:'University Road', base:55 },
+  { name:'SITE Area',       base:30 },
+  { name:'Clifton',         base:78 },
+  { name:'Korangi',         base:44 },
+];
+
+function seedIfEmpty() {
+  if (!getReports().length) setReports(SEED_REPORTS);
+  if (!getVols().length) setVols([
+    { name:'Aman Gujar',  phone:'+92300000001', area:'Karachi Central', time:Date.now()-86400000*10 },
+    { name:'Duroop Rathi',   phone:'+92300000002', area:'Saddar',          time:Date.now()-86400000*7  },
+    { name:'Sara Abbasi', phone:'+92300000003', area:'Gulshan',         time:Date.now()-86400000*4  },
+  ]);
+}
+
+/* ── Submit Report ── */
+function submitReport() {
+  const title    = document.getElementById('r-title').value.trim();
+  const category = document.getElementById('r-category').value;
+  const area     = document.getElementById('r-area').value.trim();
+  const coords   = document.getElementById('r-coords').value.trim();
+  const desc     = document.getElementById('r-desc').value.trim();
+  const severity = document.getElementById('r-severity').value;
+  const reporter = document.getElementById('r-name').value.trim() || 'Anonymous';
+  const imgEl    = document.getElementById('imgPreview');
+  const img      = imgEl.style.display !== 'none' ? imgEl.src : null;
+
+  if (!title || !category || !area) {
+    showToast('❌','Required fields missing','Please fill in Title, Category and Area.'); return;
+  }
+
+  const reports = getReports();
+  reports.unshift({ id:Date.now(), title, category, area, coords, desc, severity, reporter, votes:0, img, time:Date.now(), status:'open' });
+  setReports(reports);
+
+  ['r-title','r-coords','r-desc','r-name'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('r-category').selectedIndex = 0;
+  document.getElementById('r-severity').selectedIndex = 1;
+  imgEl.style.display = 'none'; imgEl.src = '';
+  updatePreview();
+
+  renderAll();
+  showToast('✅','Report Submitted!','Your issue is now live in the community feed.');
+  document.getElementById('issues').scrollIntoView({ behavior:'smooth' });
+}
+
+/* ── Upvote ── */
+function upvote(id) {
+  const voted = getVoted();
+  if (voted.includes(id)) { showToast('⚠️','Already Voted','You have already upvoted this issue.'); return; }
+
+  const reports = getReports();
+  const r = reports.find(x => x.id === id);
+  if (!r) return;
+  r.votes++;
+  setReports(reports);
+  voted.push(id);
+  setVoted(voted);
+
+  renderAll();
+  showToast('👍','Upvoted!',`${r.votes} people are pushing for this to be resolved.`);
+}
+
+/* ── Submit Volunteer ── */
+function submitVolunteer() {
+  const name  = document.getElementById('v-name').value.trim();
+  const phone = document.getElementById('v-phone').value.trim();
+  const area  = document.getElementById('v-area').value.trim();
+  if (!name || !phone || !area) { showToast('❌','Missing Fields','Please fill in Name, Phone and Area.'); return; }
+
+  const vols = getVols();
+  vols.push({ name, phone, area, avail:document.getElementById('v-avail').value, skills:document.getElementById('v-skills').value, time:Date.now() });
+  setVols(vols);
+  ['v-name','v-phone','v-area','v-skills'].forEach(id => document.getElementById(id).value = '');
+  renderStats();
+  document.getElementById('volModal').classList.add('open');
+}
+
+/* ── Render Reports ── */
+let activeFilter = 'all';
+function filterReports(cat, btn) {
+  activeFilter = cat;
+  document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderReports();
+}
+
+const catEmoji = { garbage:'🗑️', drainage:'💧', road:'🛣️', other:'⚠️' };
+const catLabel = { garbage:'Garbage', drainage:'Drainage', road:'Road', other:'Other' };
+const catClass = { garbage:'cat-garbage', drainage:'cat-drainage', road:'cat-road', other:'cat-other' };
+const sevLabel = { high:'High', medium:'Medium', low:'Low' };
+const sevClass = { high:'sev-high', medium:'sev-medium', low:'sev-low' };
+const sevDotCol = { high:'#ef4444', medium:'#f59e0b', low:'#16a34a' };
+
+function renderReports() {
+  const all = getReports();
+  const list = activeFilter === 'all' ? all : all.filter(r => r.category === activeFilter);
+  const voted = getVoted();
+  const grid  = document.getElementById('issuesGrid');
+
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-state"><div class="empty-icon">${catEmoji[activeFilter]||'📭'}</div><h3>No reports yet</h3><p>Be the first to report an issue in this category.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(r => {
+    const isVoted = voted.includes(r.id);
+    const imgHTML = r.img
+      ? `<img src="${r.img}" alt="Issue" loading="lazy">`
+      : `<div class="issue-thumb-placeholder">${catEmoji[r.category]||'⚠️'}</div>`;
+    const statusCls  = r.status === 'resolved' ? 'status-resolved' : 'status-open';
+    const statusIcon = r.status === 'resolved' ? '✅' : '●';
+    return `
+    <div class="issue-card">
+      <div class="issue-thumb">
+        ${imgHTML}
+        <div class="issue-thumb-overlay"></div>
+        <div class="issue-thumb-badges">
+          <span class="cat-badge ${catClass[r.category]||'cat-other'}">${catLabel[r.category]||'Other'}</span>
+          <span class="sev-badge ${sevClass[r.severity]||'sev-medium'}">${sevLabel[r.severity]||'Medium'}</span>
+        </div>
+      </div>
+      <div class="issue-body">
+        <div class="issue-status ${statusCls}">${statusIcon} ${r.status === 'resolved' ? 'Resolved' : 'Open'}</div>
+        <div class="issue-title">${r.title}</div>
+        <div class="issue-loc">📍 ${r.area}</div>
+        ${r.desc ? `<div class="issue-desc">${r.desc.slice(0,110)}${r.desc.length>110?'…':''}</div>` : ''}
+        <div class="issue-footer">
+          <button class="upvote-btn ${isVoted?'voted':''}" onclick="upvote(${r.id})">
+            ${isVoted?'✅':'⬆️'} ${r.votes} ${r.votes===1?'Upvote':'Upvotes'}
+          </button>
+          <div class="issue-meta">${r.reporter}<br>${timeAgo(r.time)}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ── Render Scores ── */
+function calcScores() {
+  const reports = getReports();
+  return AREAS.map(a => {
+    let score = a.base, count = 0, resolved = 0;
+    reports.forEach(r => {
+      const match = r.area.toLowerCase().includes(a.name.toLowerCase());
+      if (!match) return;
+      count++;
+      if (r.status === 'resolved') { resolved++; score = Math.min(100, score + 3); }
+      else { const d = r.severity==='high'?5:r.severity==='medium'?3:1; score = Math.max(4, score - d); }
+    });
+    return { ...a, score: Math.round(score), count, resolved };
+  }).sort((a,b) => b.score - a.score);
+}
+
+function renderScores() {
+  const scores = calcScores();
+  document.getElementById('scoresGrid').innerHTML = scores.map(a => {
+    const col = a.score >= 70 ? '#4ade80' : a.score >= 40 ? '#fbbf24' : '#f87171';
+    const grade = a.score >= 70 ? '🟢 Good' : a.score >= 40 ? '🟡 Fair' : '🔴 Poor';
+    return `
+    <div class="score-card">
+      <div class="score-area-name">${a.name}</div>
+      <div class="score-bar-track">
+        <div class="score-bar-fill" style="background:${col}" data-w="${a.score}%"></div>
+      </div>
+      <div class="score-bottom">
+        <div class="score-num" style="color:${col}">${a.score}</div>
+        <div class="score-grade" style="color:${col}">${grade}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // animate bars
+  setTimeout(() => {
+    document.querySelectorAll('.score-bar-fill').forEach(b => { b.style.width = b.dataset.w; });
+  }, 120);
+
+  // hero mini bars
+  const top3 = scores.slice(0, 3);
+  document.getElementById('hsc-areas').innerHTML = top3.map(a => {
+    const col = a.score >= 70 ? '#4ade80' : a.score >= 40 ? '#fbbf24' : '#f87171';
+    return `
+    <div class="hsc-area-row">
+      <div class="hsc-area-name">${a.name}</div>
+      <div class="hsc-area-bar-wrap"><div class="hsc-area-bar" style="width:${a.score}%;background:${col}"></div></div>
+      <div class="hsc-area-score" style="color:${col}">${a.score}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ── Leaderboard ── */
+function renderLeaderboard() {
+  const map = {};
+  getReports().forEach(r => { if (r.reporter !== 'Anonymous') map[r.reporter] = (map[r.reporter]||0)+1; });
+  const sorted = Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const medals = ['🥇','🥈','🥉','🏅','🏅','🏅'];
+  document.getElementById('leaderboard').innerHTML = sorted.length
+    ? sorted.map(([name, n], i) => `
+        <div class="lb-row">
+          <div class="lb-rank">#${i+1}</div>
+          <div class="lb-medal">${medals[i]}</div>
+          <div class="lb-name">${name}</div>
+          <div class="lb-count">${n} report${n!==1?'s':''}</div>
+        </div>`).join('')
+    : '<p style="font-size:.82rem;color:rgba(244,240,232,.35)">No reporters yet — be the first!</p>';
+}
+
+/* ── Stats ── */
+function renderStats() {
+  const reports = getReports();
+  const vols    = getVols();
+  const totalVotes = reports.reduce((s,r) => s+r.votes, 0);
+  const resolved   = reports.filter(r => r.status==='resolved').length;
+  countUp('h-reports',  reports.length);
+  countUp('h-votes',    totalVotes);
+  countUp('h-vols',     vols.length);
+  countUp('h-resolved', resolved);
+  countUp('as-reports', reports.length);
+  countUp('as-vols',    vols.length);
+}
+
+function countUp(id, target) {
+  const el = document.getElementById(id); if (!el) return;
+  const start = parseInt(el.textContent)||0;
+  if (start === target) return;
+  const step = Math.ceil(Math.abs(target-start)/20);
+  let cur = start;
+  const t = setInterval(() => {
+    cur = cur < target ? Math.min(cur+step, target) : Math.max(cur-step, target);
+    el.textContent = cur;
+    if (cur === target) clearInterval(t);
+  }, 28);
+}
+
+/* ── Preview Panel Update ── */
+function updatePreview() {
+  const title    = document.getElementById('r-title').value || 'Your issue title will appear here…';
+  const area     = document.getElementById('r-area').value  || 'Area, Karachi';
+  const desc     = document.getElementById('r-desc').value  || 'Description of the issue will be shown here for the community to read and upvote.';
+  const reporter = document.getElementById('r-name').value  || 'Anonymous';
+  const cat      = document.getElementById('r-category').value;
+  const sev      = document.getElementById('r-severity').value;
+
+  document.getElementById('rppTitle').textContent    = title;
+  document.getElementById('rppLoc').textContent      = area;
+  document.getElementById('rppDesc').textContent     = desc.slice(0,140);
+  document.getElementById('rppReporter').textContent = reporter;
+  document.getElementById('rppCat').textContent      = catLabel[cat] || 'Category';
+  document.getElementById('rppSevDot').style.background = sevDotCol[sev]||'#f59e0b';
+}
+
+/* ── Location ── */
+function getLocation() {
+  const btn = document.querySelector('.loc-btn');
+  btn.innerHTML = '<span>⏳</span> Detecting…'; btn.disabled = true;
+  if (!navigator.geolocation) { showToast('❌','Not Supported','Geolocation is not supported in your browser.'); reset(); return; }
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      const c = `${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`;
+      document.getElementById('r-coords').value = c;
+      showToast('📍','Location Captured',c); reset();
+    },
+    () => { showToast('❌','Location Denied','Please allow location or type coordinates manually.'); reset(); }
+  );
+  function reset() { btn.innerHTML = '<span>📍</span> Detect My Location'; btn.disabled = false; }
+}
+
+/* ── Image Preview ── */
+function previewImg(input) {
+  if (!input.files?.[0]) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = document.getElementById('imgPreview');
+    img.src = e.target.result; img.style.display = 'block';
+    document.getElementById('rppImg').src = e.target.result;
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+/* ── Helpers ── */
+function timeAgo(ts) {
+  const d = Date.now()-ts;
+  if (d<60000) return 'just now';
+  if (d<3600000) return `${Math.floor(d/60000)}m ago`;
+  if (d<86400000) return `${Math.floor(d/3600000)}h ago`;
+  return `${Math.floor(d/86400000)}d ago`;
+}
+
+function showToast(icon, msg, sub='') {
+  document.getElementById('toastIcon').textContent = icon;
+  document.getElementById('toastMsg').textContent  = msg;
+  document.getElementById('toastSub').textContent  = sub;
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 4000);
+}
+
+function closeOverlay(id) { document.getElementById(id).classList.remove('open'); }
+function scrollTo(sel) { document.querySelector(sel)?.scrollIntoView({ behavior:'smooth' }); }
+
+/* ── Render All ── */
+function renderAll() { renderReports(); renderScores(); renderLeaderboard(); renderStats(); }
+
+/* ── Nav scroll effect ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ── Scroll reveal ── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ── Score bar animation on section enter ── */
+const scoreObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) { renderScores(); scoreObs.disconnect(); }
+}, { threshold: 0.1 });
+scoreObs.observe(document.getElementById('scores'));
+
+/* ── INIT ── */
+seedIfEmpty();
+renderAll();
+</script>
+</body>
+</html>
